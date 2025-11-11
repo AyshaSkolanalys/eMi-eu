@@ -29,6 +29,7 @@ import {
   para2Sx,
 } from '../styles/Hero.styles';
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
+import euLogo from '../assets/images/europeUnion.png';
 
 const LINKS = [
   { label: 'Discover eMi', href: '#discover' },
@@ -237,7 +238,7 @@ export default function HeroBanner({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          sx={{ maxWidth: 980, mx: 'auto' }}
+          sx={{ maxWidth: 980, mx: 'auto', position: 'relative', pb: { xs: 10, md: 14 } }}
         >
           <Box component="img" src={logoSrc} alt="eMi logo" sx={logoImgSx} />
           <Box className="text-block" paddingTop="2rem">
@@ -273,7 +274,7 @@ export default function HeroBanner({
               position: 'absolute',
               color: '#ffffff80',
               left: '48%',
-              bottom: { xs: 16, sm: 24, md: 32 },
+              bottom: { xs: -20, sm: -12, md: -4 },
               transform: 'translateX(-50%)',
               cursor: 'pointer',
               lineHeight: 0,
@@ -290,6 +291,40 @@ export default function HeroBanner({
           </Box>
         </Stack>
       </Container>
+      <Box
+        component="section"
+        aria-label="European Union support"
+        sx={{
+          width: '100%',
+          backgroundColor: '#191919',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          zIndex: 2,
+        }}
+      >
+        <Container
+          maxWidth="lg"
+          sx={{
+            py: { xs: 2, sm: 5 },
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <Box
+            component="img"
+            src={euLogo}
+            alt="European Union emblem"
+            sx={{
+              height: { xs: 48, sm: 60, md: 68 },
+              width: '320px',
+              maxWidth: '100%',
+              objectFit: 'contain',
+            }}
+          />
+        </Container>
+      </Box>
     </Box>
   );
 }
